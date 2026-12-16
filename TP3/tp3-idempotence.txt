@@ -1,0 +1,51 @@
+=== Premier passage : --check --diff ===
+ok: [n2]
+
+TASK [web : Regler le nombre de connexions par worker nginx] *******************
+ok: [n2]
+ok: [n1]
+
+TASK [web : Deposer la configuration du site] **********************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Activer le site Oreade] ********************************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Desactiver le site par defaut] *************************************
+ok: [n2]
+ok: [n1]
+
+TASK [web : Interdire le demarrage de nginx par systemd] ***********************
+ok: [n2]
+ok: [n1]
+
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+skipping: [n2]
+skipping: [n1]
+
+PLAY RECAP *********************************************************************
+n1                         : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+n2                         : ok=10   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+=== Application (1er passage) ===
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+ok: [n1]
+ok: [n2]
+
+PLAY RECAP *********************************************************************
+n1                         : ok=11   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+n2                         : ok=11   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+=== Second passage (idempotence) ===
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+ok: [n1]
+ok: [n2]
+
+PLAY RECAP *********************************************************************
+n1                         : ok=11   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+n2                         : ok=11   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

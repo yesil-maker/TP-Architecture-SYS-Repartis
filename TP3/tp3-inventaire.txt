@@ -1,0 +1,25 @@
+=== ansible-inventory --graph ===
+@all:
+  |--@ungrouped:
+  |--@web:
+  |  |--n1
+  |  |--n2
+  |--@cluster:
+  |  |--n1
+  |  |--n2
+
+=== ansible web -m ping ===
+n2 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+n1 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
