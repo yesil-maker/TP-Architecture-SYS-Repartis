@@ -1,0 +1,21 @@
+2026-12-17 14:32:10 | TEST | message de test
+2026-12-17 15:42:17 | Problem: Split-brain suspecté | Split-brain suspecté | host=n1 | value=0
+2026-12-17 15:42:21 | Problem: VIP indisponible | VIP indisponible | host=Zabbix server | value=0
+2026-12-17 15:43:45 | Resolved: Split-brain suspecté | Split-brain suspecté | host=n1 | value=1
+2026-12-17 15:43:48 | Resolved: VIP indisponible | VIP indisponible | host=Zabbix server | value=1
+2026-12-17 15:46:48 | Problem: VIP indisponible | VIP indisponible | host=Zabbix server | value=0
+2026-12-17 15:50:17 | Problem: Cluster dégradé | Cluster dégradé | host=n1 | value=2
+2026-12-17 15:50:17 | Problem: Split-brain suspecté | Split-brain suspecté | host=n1 | value=1
+2026-12-17 15:50:18 | Resolved: VIP indisponible | VIP indisponible | host=Zabbix server | value=1
+2026-12-17 15:50:47 | Resolved: Cluster dégradé | Cluster dégradé | host=n1 | value=2
+2026-12-17 15:50:51 | Problem: VIP indisponible | VIP indisponible | host=Zabbix server | value=0
+2026-12-17 15:51:01 | Resolved: Split-brain suspecté | Split-brain suspecté | host=n1 | value=0
+2026-12-17 15:51:18 | Resolved: VIP indisponible | VIP indisponible | host=Zabbix server | value=1
+2026-12-17 15:55:49 | Problem: VIP indisponible | VIP indisponible | host=Zabbix server | value=0
+2026-12-17 16:05:45 | Problem: Cluster dégradé | Cluster dégradé | host=n1 | value=1
+2026-12-17 16:05:45 | Problem: Split-brain suspecté | Split-brain suspecté | host=n1 | value=1
+2026-12-17 16:05:48 | Resolved: VIP indisponible | VIP indisponible | host=Zabbix server | value=1
+2026-12-17 16:06:45 | Resolved: Cluster dégradé | Cluster dégradé | host=n1 | value=2
+2026-12-17 16:06:45 | Resolved: Split-brain suspecté | Split-brain suspecté | host=n1 | value=0
+2026-12-17 16:07:03 | Problem: Sonde n2 absente | Sonde n2 absente | host=n2 | value=2
+2026-12-17 16:09:52 | Resolved: Sonde n2 absente | Sonde n2 absente | host=n2 | value=2

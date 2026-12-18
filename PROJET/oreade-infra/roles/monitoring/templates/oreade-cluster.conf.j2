@@ -1,0 +1,2 @@
+UserParameter=cluster.nodes.online,sudo /usr/sbin/pcs status xml | grep -c 'online="true"'
+UserParameter=cluster.vip.local,ip -4 -br addr | grep -q 192.168.56.100 && echo 1 || echo 0

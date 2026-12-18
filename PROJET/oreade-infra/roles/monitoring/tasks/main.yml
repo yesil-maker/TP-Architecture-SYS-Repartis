@@ -1,0 +1,40 @@
+---
+- name: Installer le paquet de dépôt Zabbix 7.0
+  ansible.builtin.apt:
+    deb: https://repo.zabbix.com/zabbix/7.0/debian/pool/main/z/zabbix-release/zabbix-release_7.0-1+debian12_all.deb
+    state: present
+
+- name: Installer zabbix-agent2 et zabbix-get
+  ansible.builtin.apt:
+    name:
+      - zabbix-agent2
+      - zabbix-get
+    state: present
+    update_cache: true
+
+- name: Autoriser le serveur Zabbix (adm) à interroger l'agent
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: '^Server='
+    line: 'Server=192.168.56.10'
+  notify: Restart zabbix-agent2
+
+- name: Déployer les sondes cluster (UserParameter)
+  ansible.builtin.template:
+    src: oreade-cluster.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.d/oreade-cluster.conf
+    mode: '0644'
+  notify: Restart zabbix-agent2
+
+- name: Déployer les droits sudo de l'utilisateur zabbix pour pcs
+  ansible.builtin.template:
+    src: zabbix-cluster.sudoers.j2
+    dest: /etc/sudoers.d/zabbix-cluster
+    mode: '0440'
+    validate: 'visudo -cf %s'
+
+- name: Activer et démarrer zabbix-agent2
+  ansible.builtin.systemd:
+    name: zabbix-agent2
+    state: started
+    enabled: true
